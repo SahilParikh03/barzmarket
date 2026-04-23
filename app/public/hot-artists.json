@@ -1,0 +1,10 @@
+{
+  "updated": "2026-03-22",
+  "artists": [
+    { "name": "Drake", "dailyStreams": "45.2M" },
+    { "name": "Kendrick Lamar", "dailyStreams": "38.7M" },
+    { "name": "Bad Bunny", "dailyStreams": "35.1M" },
+    { "name": "Bruno Mars", "dailyStreams": "31.8M" },
+    { "name": "Billie Eilish", "dailyStreams": "28.4M" }
+  ]
+}

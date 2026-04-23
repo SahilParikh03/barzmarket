@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 11 20 38;
+    --foreground: 255 255 255;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0B1426;
+  color: #ffffff;
+  font-family: var(--font-jakarta), Inter, system-ui, sans-serif;
+}
+
+/* ─── Wallet adapter overrides ───────────────────────────── */
+.wallet-adapter-button {
+  background: linear-gradient(135deg, #3B82F6, #2563EB) !important;
+  font-family: var(--font-jakarta), Inter, sans-serif !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  height: 38px !important;
+  padding: 0 16px !important;
+  transition: all 0.15s ease !important;
+}
+
+.wallet-adapter-button:not([disabled]):hover {
+  background: linear-gradient(135deg, #60A5FA, #3B82F6) !important;
+}
+
+.wallet-adapter-modal-wrapper {
+  background-color: #111D35 !important;
+  border: 1px solid #1E2D4A !important;
+}
+
+.wallet-adapter-modal-title {
+  color: #ffffff !important;
+}
+
+.wallet-adapter-modal-list li {
+  background-color: #162240 !important;
+  border: 1px solid #1E2D4A !important;
+  border-radius: 8px !important;
+}
+
+.wallet-adapter-modal-list li:hover {
+  background-color: #1E2D4A !important;
+}
+
+/* ─── Soundwave animation ────────────────────────────────── */
+@keyframes soundwave {
+  0%, 100% { transform: scaleY(0.35); }
+  50%       { transform: scaleY(1); }
+}
+
+.soundwave-bar {
+  display: inline-block;
+  width: 3px;
+  background: #3B82F6;
+  border-radius: 2px;
+  transform-origin: bottom;
+  animation: soundwave 1.2s ease-in-out infinite;
+}
+
+.soundwave-bar:nth-child(1)  { animation-delay: 0.00s; }
+.soundwave-bar:nth-child(2)  { animation-delay: 0.08s; }
+.soundwave-bar:nth-child(3)  { animation-delay: 0.16s; }
+.soundwave-bar:nth-child(4)  { animation-delay: 0.24s; }
+.soundwave-bar:nth-child(5)  { animation-delay: 0.32s; }
+.soundwave-bar:nth-child(6)  { animation-delay: 0.40s; }
+.soundwave-bar:nth-child(7)  { animation-delay: 0.48s; }
+.soundwave-bar:nth-child(8)  { animation-delay: 0.56s; }
+.soundwave-bar:nth-child(9)  { animation-delay: 0.64s; }
+.soundwave-bar:nth-child(10) { animation-delay: 0.72s; }
+.soundwave-bar:nth-child(11) { animation-delay: 0.80s; }
+.soundwave-bar:nth-child(12) { animation-delay: 0.88s; }
+.soundwave-bar:nth-child(13) { animation-delay: 0.96s; }
+.soundwave-bar:nth-child(14) { animation-delay: 1.04s; }
+.soundwave-bar:nth-child(15) { animation-delay: 1.12s; }
+
+/* ─── Pulsing live dot ───────────────────────────────────── */
+@keyframes pulse-ring {
+  0%   { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.pulse-dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 8px;
+  height: 8px;
+}
+
+.pulse-dot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #10B981;
+  animation: pulse-ring 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+.pulse-dot-inner {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10B981;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Fade-in for tooltips ───────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up { animation: fadeInUp 0.15s ease-out; }
+
+/* ─── Slide-in animation for notifications ──────────────── */
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+/* ─── PNL share card: strip all borders for dom-to-image ── */
+[data-pnl-card],
+[data-pnl-card] *,
+[data-pnl-card] *::before,
+[data-pnl-card] *::after {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-style: none !important;
+}
+
+/* ─── News ticker marquee ───────────────────────────────── */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 35s linear infinite;
+}
+
+/* ─── Outcome row hover effects (MarketCard) ────────────── */
+.outcome-row-green:hover {
+  border-color: rgba(74, 222, 128, 0.4) !important;
+  background: linear-gradient(90deg, rgba(74,222,128,0.08) 0%, transparent 100%);
+  transform: translateY(-1px);
+}
+
+.outcome-row-red:hover {
+  border-color: rgba(239, 68, 68, 0.35) !important;
+  background: linear-gradient(90deg, rgba(239,68,68,0.08) 0%, transparent 100%);
+  transform: translateY(-1px);
+}
+
+.outcome-row-green:active,
+.outcome-row-red:active {
+  transform: scale(0.98);
+}
+
+/* ─── Custom utilities ───────────────────────────────────── */
+@layer utilities {
+  .font-price {
+    font-family: var(--font-mono), 'JetBrains Mono', monospace;
+  }
+
+  .card-glow:hover {
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.25),
+                0 4px 24px rgba(59, 130, 246, 0.07);
+  }
+}

@@ -1,0 +1,51 @@
+# dependencies
+node_modules/
+*/node_modules/
+**/node_modules/
+
+# build outputs
+.next/
+*/.next/
+dist/
+build/
+target/
+out/
+
+# env + secrets
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+*.env
+
+# Solana / Anchor specific
+test-ledger/
+.anchor/
+target/deploy/*.so
+target/idl/
+*-keypair.json
+id.json
+wallet.json
+*.wallet
+*.pem
+
+# logs
+*.log
+npm-debug.log*
+pm2-*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# misc
+.cache/
+.turbo/
