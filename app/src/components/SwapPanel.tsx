@@ -1,8 +1,9 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useWallet } from '@solana/wallet-adapter-react';
 import { useSwap } from '@/hooks/useSwap';
 import { PublicKey } from '@solana/web3.js';
+import { trackEvent } from '@/lib/analytics';
 
 interface SwapPanelProps {
   marketId: number;
@@ -35,6 +36,21 @@ export function SwapPanel({ marketId, yesPriceBps, outcomeLabels, outcomeMints, 
     if (!amount || parseFloat(amount) <= 0) return;
     await depositAndSwap(selectedOutcome, parseFloat(amount), outcomeMints, resolutionDeadline);
   };
+
+  const lastTrackedTx = useRef<string | null>(null);
+  useEffect(() => {
+    if (!txHash || txHash === lastTrackedTx.current) return;
+    lastTrackedTx.current = txHash;
+    const usd = parseFloat(amount);
+    const oddsUsd = selectedOutcome === 0 ? yesPriceBps / 10000 : (10000 - yesPriceBps) / 10000;
+    trackEvent('bet_placed', {
+      market_id: marketId,
+      side: outcomeLabels[selectedOutcome] ?? (selectedOutcome === 0 ? 'YES' : 'NO'),
+      side_index: selectedOutcome,
+      amount_usd: Number.isFinite(usd) ? usd : undefined,
+      odds: Number(oddsUsd.toFixed(4)),
+    });
+  }, [txHash, amount, marketId, outcomeLabels, selectedOutcome, yesPriceBps]);
 
   if (!isActive) {
     return (
@@ -157,6 +173,45 @@ export function SwapPanel({ marketId, yesPriceBps, outcomeLabels, outcomeMints, 
         </button>
       )}
 
+      {/* PNL — naive payout breakdown (Polymarket "To Win" convention) */}
+      {amount && parseFloat(amount) > 0 && (() => {
+        const betAmount = parseFloat(amount);
+        const pricePerShare = selectedUsdPrice;
+        const validPrice = pricePerShare > 0 && pricePerShare < 1;
+        const sharesReceived = validPrice ? betAmount / pricePerShare : null;
+        const toWin = sharesReceived !== null ? sharesReceived - betAmount : null;
+        const roiPercent = toWin !== null ? (toWin / betAmount) * 100 : null;
+        const dash = '—';
+        return (
+          <div className="bg-[#0B1426] border border-[#1E2D4A] rounded-lg p-3 space-y-2">
+            <div className="flex justify-between text-xs">
+              <span className="text-navy-400">Shares</span>
+              <span className="text-white font-semibold font-price transition-colors duration-150">
+                {sharesReceived !== null ? sharesReceived.toFixed(2) : dash}
+              </span>
+            </div>
+            <div className="flex justify-between text-xs">
+              <span className="text-navy-400">To Win</span>
+              <span className="text-brand-blue font-semibold font-price transition-colors duration-150">
+                {toWin !== null ? `$${toWin.toFixed(2)}` : dash}
+              </span>
+            </div>
+            <div className="flex justify-between text-xs">
+              <span className="text-navy-400">ROI</span>
+              <span className="text-brand-blue font-semibold font-price transition-colors duration-150">
+                {roiPercent !== null ? `+${roiPercent.toFixed(1)}%` : dash}
+              </span>
+            </div>
+            <div className="flex justify-between text-xs">
+              <span className="text-navy-400">Breakeven</span>
+              <span className="text-muted font-semibold font-price">
+                {validPrice ? `$${pricePerShare.toFixed(2)}` : dash}
+              </span>
+            </div>
+          </div>
+        );
+      })()}
+
       {/* Feedback */}
       {error && (
         <div className="bg-red-950/20 border border-red-800/35 rounded-lg p-3 text-red-400 text-xs">
@@ -168,6 +223,10 @@ export function SwapPanel({ marketId, yesPriceBps, outcomeLabels, outcomeMints, 
           Transaction submitted! {txHash.slice(0, 8)}...
         </div>
       )}
+
+      <p className="!mt-3 text-[11px] text-muted opacity-50 tracking-wider text-center">
+        Trade on barzmarket.io
+      </p>
     </div>
   );
 }
