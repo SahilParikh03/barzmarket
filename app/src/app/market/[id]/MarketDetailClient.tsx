@@ -19,6 +19,7 @@ import { useEffect, useRef } from 'react';
 import RelatedMarketCard from '@/components/RelatedMarketCard';
 import { useResolutionCriteria } from '@/hooks/useResolutionCriteria';
 import { useMarketImages } from '@/hooks/useMarketImages';
+import { trackEvent } from '@/lib/analytics';
 
 export default function MarketDetailClient() {
   const params = useParams();
@@ -45,6 +46,16 @@ export default function MarketDetailClient() {
       queryClient.invalidateQueries({ queryKey: ['position', publicKey?.toString(), marketId] });
     }
   }, [claimTxHash, queryClient, publicKey, marketId]);
+
+  useEffect(() => {
+    if (!market || marketId == null) return;
+    const question = market.question;
+    const id = marketId;
+    const t = window.setTimeout(() => {
+      trackEvent('market_viewed', { market_id: id, market_question: question });
+    }, 15_000);
+    return () => window.clearTimeout(t);
+  }, [market, marketId]);
 
   if (marketLoading) {
     return (
@@ -300,6 +311,7 @@ export default function MarketDetailClient() {
                 phase={market.phase}
                 resolutionDeadline={market.resolutionDeadline}
                 initialSide={initialSide}
+                question={market.question}
               />
             )}
           </div>

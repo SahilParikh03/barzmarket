@@ -4,6 +4,11 @@
     "outcomeA": "/market-images/147392-a.webp",
     "outcomeB": "/market-images/147392-b.png"
   },
+  "204657": {
+    "coverImage": "/market-images/204657-cover.png",
+    "outcomeA": "/market-images/204657-a.png",
+    "outcomeB": "/market-images/204657-b.png"
+  },
   "226002": {
     "coverImage": "/market-images/226002-cover.png",
     "outcomeA": "/market-images/226002-a.png",
@@ -14,6 +19,11 @@
     "outcomeA": "/market-images/268797-a.png",
     "outcomeB": "/market-images/268797-b.png"
   },
+  "286098": {
+    "coverImage": "/market-images/286098-cover.png",
+    "outcomeA": "/market-images/286098-a.png",
+    "outcomeB": "/market-images/286098-b.png"
+  },
   "335025": {
     "coverImage": "/market-images/335025-cover.png",
     "outcomeA": "/market-images/335025-a.png",
@@ -23,6 +33,16 @@
     "coverImage": "/market-images/456623-cover.png",
     "outcomeA": "/market-images/456623-a.png",
     "outcomeB": "/market-images/456623-b.png"
+  },
+  "484594": {
+    "coverImage": "/market-images/484594-cover.png",
+    "outcomeA": "/market-images/484594-a.png",
+    "outcomeB": "/market-images/484594-b.png"
+  },
+  "514192": {
+    "coverImage": "/market-images/514192-cover.png",
+    "outcomeA": "/market-images/514192-a.png",
+    "outcomeB": "/market-images/514192-b.png"
   },
   "600967": {
     "coverImage": "/market-images/600967-cover.png",
@@ -39,10 +59,25 @@
     "outcomeA": "/market-images/627218-a.png",
     "outcomeB": "/market-images/627218-b.png"
   },
+  "636630": {
+    "coverImage": "/market-images/636630-cover.png",
+    "outcomeA": "/market-images/636630-a.png",
+    "outcomeB": "/market-images/636630-b.png"
+  },
+  "751733": {
+    "coverImage": "/market-images/751733-cover.png",
+    "outcomeA": "/market-images/751733-a.png",
+    "outcomeB": "/market-images/751733-b.png"
+  },
   "794384": {
     "coverImage": "/market-images/794384-cover.png",
     "outcomeA": "/market-images/794384-a.jpg",
     "outcomeB": "/market-images/794384-b.jpg"
+  },
+  "815785": {
+    "coverImage": "/market-images/815785-cover.png",
+    "outcomeA": "/market-images/815785-a.png",
+    "outcomeB": "/market-images/815785-b.png"
   },
   "819303": {
     "coverImage": "/market-images/819303-cover.png",
@@ -53,5 +88,20 @@
     "coverImage": "/market-images/868968-cover.png",
     "outcomeA": "/market-images/868968-a.jpg",
     "outcomeB": "/market-images/868968-b.jpg"
+  },
+  "876600": {
+    "coverImage": "/market-images/876600-cover.png",
+    "outcomeA": "/market-images/876600-a.webp",
+    "outcomeB": "/market-images/876600-b.PNG"
+  },
+  "880236": {
+    "coverImage": "/market-images/880236-cover.png",
+    "outcomeA": "/market-images/880236-a.png",
+    "outcomeB": "/market-images/880236-b.png"
+  },
+  "938392": {
+    "coverImage": "/market-images/938392-cover.png",
+    "outcomeA": "/market-images/938392-a.png",
+    "outcomeB": "/market-images/938392-b.png"
   }
 }

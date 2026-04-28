@@ -13,9 +13,10 @@ interface SwapPanelProps {
   phase: string;
   resolutionDeadline: bigint;
   initialSide?: 0 | 1;
+  question?: string;
 }
 
-export function SwapPanel({ marketId, yesPriceBps, outcomeLabels, outcomeMints, phase, resolutionDeadline, initialSide }: SwapPanelProps) {
+export function SwapPanel({ marketId, yesPriceBps, outcomeLabels, outcomeMints, phase, resolutionDeadline, initialSide, question }: SwapPanelProps) {
   const { publicKey } = useWallet();
   const [selectedOutcome, setSelectedOutcome] = useState<0 | 1>(initialSide ?? 0);
   const [amount, setAmount] = useState('');
@@ -69,7 +70,7 @@ export function SwapPanel({ marketId, yesPriceBps, outcomeLabels, outcomeMints, 
 
   return (
     <div className="bg-[#111D35] border border-[#1E2D4A] rounded-card p-5 space-y-4">
-      <h3 className="text-white font-semibold text-sm">Place a Bet</h3>
+      <h3 className="text-white font-semibold text-sm leading-snug line-clamp-2">{question?.trim() || 'Place a Bet'}</h3>
 
       {/* Outcome selector */}
       <div className="flex gap-2">

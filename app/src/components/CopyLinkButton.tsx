@@ -1,11 +1,13 @@
 'use client';
 import { useState, useCallback } from 'react';
+import { trackEvent } from '@/lib/analytics';
 
 export function CopyLinkButton({ marketId }: { marketId: number }) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = useCallback(async () => {
     const url = `https://barzmarket.io/market/${marketId}`;
+    trackEvent('market_share_clicked', { market_id: marketId, share_method: 'copy_link' });
     try {
       await navigator.clipboard.writeText(url);
     } catch {

@@ -1,6 +1,6 @@
 use anchor_lang::prelude::*;
 use anchor_spl::token::{self, Token, TokenAccount, Transfer};
-use crate::state::{Market, UserPosition, MarketPhase};
+use crate::state::{Market, AmmPool, UserPosition, MarketPhase};
 use crate::errors::BarzError;
 
 #[derive(Accounts)]
@@ -14,6 +14,12 @@ pub struct ClaimRefund<'info> {
         bump = market.bump,
     )]
     pub market: Account<'info, Market>,
+
+    #[account(
+        seeds = [b"pool", market_id.to_le_bytes().as_ref()],
+        bump = pool.bump,
+    )]
+    pub pool: Account<'info, AmmPool>,
 
     /// CHECK: PDA authority for vault
     #[account(
@@ -54,8 +60,13 @@ pub fn claim_refund(ctx: Context<ClaimRefund>, market_id: u64) -> Result<()> {
     require!(!position.claimed, BarzError::AlreadyClaimed);
 
     // Refund = user's cost_basis (what they put in)
-    // Cap at vault balance to handle any rounding
-    let refund_amount = position.cost_basis.min(ctx.accounts.vault.amount);
+    // Cap at distributable (vault balance minus reserved fees) to handle any rounding
+    let pool = &ctx.accounts.pool;
+    let reserved_fees = pool.total_fees_treasury
+        .checked_add(pool.total_fees_resolution)
+        .ok_or(BarzError::Overflow)?;
+    let distributable = ctx.accounts.vault.amount.saturating_sub(reserved_fees);
+    let refund_amount = position.cost_basis.min(distributable);
 
     if refund_amount > 0 {
         let market_id_bytes = market_id.to_le_bytes();

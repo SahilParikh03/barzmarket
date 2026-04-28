@@ -1,6 +1,7 @@
 'use client';
 import { useEffect } from 'react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
+import { trackEvent } from '@/lib/analytics';
 
 function getCookie(name: string): string | null {
   const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
@@ -29,6 +30,8 @@ export function ReferralCapture() {
   useEffect(() => {
     const ref = searchParams.get('ref');
     if (!ref) return;
+
+    trackEvent('referral_link_clicked', { ref_code: ref, landing_path: pathname });
 
     // First touch wins — don't overwrite existing ref cookie
     if (getCookie('barz_ref')) {

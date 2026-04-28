@@ -1601,6 +1601,7 @@ describe("barzmarket", () => {
       .accounts({
         user: provider.wallet.publicKey,
         market: pdas.marketPda,
+        pool: pdas.poolPda,
         vaultAuthority: pdas.vaultAuthorityPda,
         vault: pdas.vaultPda,
         userPosition: userAPositionPda8,

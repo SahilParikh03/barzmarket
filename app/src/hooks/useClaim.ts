@@ -115,6 +115,10 @@ export function useClaim(marketId: number | null) {
           [Buffer.from('market'), marketIdBuf],
           program.programId,
         );
+        const [poolPda] = PublicKey.findProgramAddressSync(
+          [Buffer.from('pool'), marketIdBuf],
+          program.programId,
+        );
         const [vaultAuthPda] = PublicKey.findProgramAddressSync(
           [Buffer.from('vault_authority'), marketIdBuf],
           program.programId,
@@ -135,6 +139,7 @@ export function useClaim(marketId: number | null) {
           .accounts({
             user: publicKey,
             market: marketPda,
+            pool: poolPda,
             vaultAuthority: vaultAuthPda,
             vault: vaultPda,
             userPosition: positionPda,
