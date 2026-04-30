@@ -376,6 +376,7 @@ async function main() {
     .accounts({
       oracleAuthority: adminKeypair.publicKey,
       market: pdas.market,
+      winningMint: pdas.yesMint,
     } as any)
     .signers([adminKeypair])
     .rpc();

@@ -24,6 +24,14 @@ pub struct UpdateConfigParams {
 }
 
 pub fn update_config(ctx: Context<UpdateConfig>, params: UpdateConfigParams) -> Result<()> {
+    // Reject the zero pubkey for any authority/treasury update — would brick fee/oracle paths.
+    if let Some(new_oracle) = params.new_oracle_authority {
+        require!(new_oracle != Pubkey::default(), BarzError::InvalidPubkey);
+    }
+    if let Some(new_treasury) = params.new_platform_treasury {
+        require!(new_treasury != Pubkey::default(), BarzError::InvalidPubkey);
+    }
+
     let gs = &mut ctx.accounts.global_state;
 
     if let Some(fee_bps) = params.new_fee_bps {

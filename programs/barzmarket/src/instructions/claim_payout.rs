@@ -96,7 +96,7 @@ pub fn claim_payout(ctx: Context<ClaimPayout>, market_id: u64) -> Result<()> {
     let reserved_fees = pool.total_fees_treasury
         .checked_add(pool.total_fees_resolution)
         .ok_or(BarzError::Overflow)?;
-    let distributable = vault_balance.saturating_sub(reserved_fees);
+    let distributable = vault_balance.checked_sub(reserved_fees).ok_or(BarzError::InsufficientVault)?;
     let payout = math::payout_per_share(distributable, total_winning_supply);
 
     // user_payout = winning_shares * payout_per_share / 1_000_000 (6-decimal precision)

@@ -64,4 +64,16 @@ pub enum BarzError {
 
     #[msg("No fees available to withdraw")]
     NothingToWithdraw,
+
+    #[msg("Vault balance insufficient to cover payout")]
+    InsufficientVault,
+
+    #[msg("Winning outcome has zero shares minted")]
+    NoWinningShares,
+
+    #[msg("Pubkey cannot be the default (zero) address")]
+    InvalidPubkey,
+
+    #[msg("String exceeds maximum allowed length")]
+    StringTooLong,
 }

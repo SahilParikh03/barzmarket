@@ -198,6 +198,8 @@ async function main() {
   const oracleSource = market.oracleSource;
   const mockCid = 'QmE2EResolveTest' + Date.now();
 
+  const winningMint = market.outcomeMints[0];
+
   const resolveTx = await (oracleProgram.methods as any)
     .resolveMarket(
       new BN(MARKET_ID),
@@ -215,6 +217,7 @@ async function main() {
       oracle: oracleKeypair.publicKey,
       globalState: globalStatePda,
       market: marketPda,
+      winningMint,
     })
     .signers([oracleKeypair])
     .rpc();

@@ -64,6 +64,8 @@ async function main() {
   console.log('Oracle source echo:', JSON.stringify(oracleSource));
   console.log('Mock IPFS CID:', mockCid);
 
+  const winningMint = market.outcomeMints[winningOutcome];
+
   const txSig = await (program.methods as any)
     .resolveMarket(
       new BN(marketId),
@@ -81,6 +83,7 @@ async function main() {
       oracle: oracleKeypair.publicKey,
       globalState: globalStatePda,
       market: marketPubkey,
+      winningMint,
     })
     .signers([oracleKeypair])
     .rpc();

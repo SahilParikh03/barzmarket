@@ -187,6 +187,8 @@ async function main() {
       programPubkey
     );
 
+    const winningMint = market.outcomeMints[result.winningOutcome];
+
     const tx = await (program.methods as any)
       .resolveMarket(
         new (require('@coral-xyz/anchor').BN)(marketId),
@@ -204,6 +206,7 @@ async function main() {
         oracle: oracleKeypair.publicKey,
         globalState: globalStatePda,
         market: marketPubkey,
+        winningMint,
       })
       .signers([oracleKeypair])
       .rpc();

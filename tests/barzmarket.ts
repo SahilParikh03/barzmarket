@@ -276,6 +276,7 @@ describe("barzmarket", () => {
           oracle: wrongOracle.publicKey,
           globalState: globalStatePda,
           market: marketPda,
+          winningMint: yesMintPda,
         })
         .signers([wrongOracle])
         .rpc();
@@ -385,6 +386,7 @@ describe("barzmarket", () => {
         oracle: oracleKeypair.publicKey,
         globalState: globalStatePda,
         market: marketPda,
+        winningMint: yesMintPda,
       })
       .signers([oracleKeypair])
       .rpc();
@@ -950,6 +952,7 @@ describe("barzmarket", () => {
         oracle: oracleKeypair.publicKey,
         globalState: globalStatePda,
         market: marketPda4,
+        winningMint: yesMintPda4,
       })
       .signers([oracleKeypair])
       .rpc();

@@ -254,7 +254,7 @@ async function main() {
       chartDate: marketA.oracleSource.chartDate,
       chartCategory: marketA.oracleSource.chartCategory,
     })
-    .accounts({ oracle: oracle.publicKey, globalState: globalStatePda, market: pdasA.marketPda })
+    .accounts({ oracle: oracle.publicKey, globalState: globalStatePda, market: pdasA.marketPda, winningMint: marketA.outcomeMints[0] })
     .signers([oracle]).rpc();
   console.log('  Resolve TX:', resolveTx);
   await connection.confirmTransaction(resolveTx, 'confirmed');

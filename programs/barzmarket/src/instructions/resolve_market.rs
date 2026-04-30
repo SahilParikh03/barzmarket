@@ -1,4 +1,5 @@
 use anchor_lang::prelude::*;
+use anchor_spl::token::Mint;
 use crate::state::{GlobalState, Market, MarketPhase};
 use crate::errors::BarzError;
 
@@ -19,6 +20,10 @@ pub struct ResolveMarket<'info> {
         bump = market.bump,
     )]
     pub market: Account<'info, Market>,
+
+    /// The winning outcome token mint. Verified at runtime against
+    /// market.outcome_mints[winning_outcome] in the handler.
+    pub winning_mint: Account<'info, Mint>,
 }
 
 #[derive(AnchorSerialize, AnchorDeserialize)]
@@ -73,6 +78,18 @@ pub fn resolve_market(
     require!(
         (params.winning_outcome as usize) < market.outcomes.len(),
         BarzError::InvalidOutcome
+    );
+
+    // The supplied winning_mint must match the market's recorded mint for that outcome
+    require!(
+        ctx.accounts.winning_mint.key() == market.outcome_mints[params.winning_outcome as usize],
+        BarzError::InvalidOutcome
+    );
+
+    // Reject resolving against a side with zero shares minted — would permanently lock the vault
+    require!(
+        ctx.accounts.winning_mint.supply > 0,
+        BarzError::NoWinningShares
     );
 
     // Transition the market to Resolved

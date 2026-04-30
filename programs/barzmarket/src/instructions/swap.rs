@@ -154,12 +154,14 @@ pub fn swap(
         .saturating_add(amount_in);
     // Buying outcome_out: decrease that reserve (tokens leaving pool)
     pool.reserves[outcome_out as usize] = pool.reserves[outcome_out as usize]
-        .saturating_sub(shares_out_after_fee);
+        .checked_sub(shares_out_after_fee)
+        .ok_or(BarzError::InsufficientShares)?;
 
     // --- Update user position ---
     let position = &mut ctx.accounts.user_position;
     position.shares[outcome_in as usize] = position.shares[outcome_in as usize]
-        .saturating_sub(amount_in);
+        .checked_sub(amount_in)
+        .ok_or(BarzError::InsufficientShares)?;
     position.shares[outcome_out as usize] = position.shares[outcome_out as usize]
         .saturating_add(shares_out_after_fee);
     position.last_trade_slot = Clock::get()?.slot;

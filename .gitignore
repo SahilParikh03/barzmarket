@@ -57,3 +57,8 @@ Thumbs.db
 *.db-journal
 *.sqlite
 *.sqlite3
+
+# Keypairs — never commit
+oracle/oracle-keypair.json
+oracle/*-keypair.json
+*-keypair.json

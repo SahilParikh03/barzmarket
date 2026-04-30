@@ -102,6 +102,23 @@ pub fn create_market(
     // Validate outcomes: must have exactly 2 entries
     require!(params.outcomes.len() == 2, BarzError::InvalidOutcome);
 
+    // Validate string lengths fit Market::LEN allocation. Bounds match the
+    // per-field byte budgets documented in state/market.rs:
+    //   question        4 + 200
+    //   each outcome    4 + 50
+    //   chart_region    4 + 4
+    //   chart_frequency 4 + 8
+    //   chart_date      4 + 12
+    //   chart_category  4 + 8
+    require!(params.question.len() <= 200, BarzError::StringTooLong);
+    for outcome in params.outcomes.iter() {
+        require!(outcome.len() <= 50, BarzError::StringTooLong);
+    }
+    require!(params.oracle_source.chart_region.len() <= 4, BarzError::StringTooLong);
+    require!(params.oracle_source.chart_frequency.len() <= 8, BarzError::StringTooLong);
+    require!(params.oracle_source.chart_date.len() <= 12, BarzError::StringTooLong);
+    require!(params.oracle_source.chart_category.len() <= 8, BarzError::StringTooLong);
+
     // Validate yes_price_bps: must be strictly between 0 and 10000 (exclusive)
     require!(
         params.yes_price_bps > 0 && params.yes_price_bps < 10000,

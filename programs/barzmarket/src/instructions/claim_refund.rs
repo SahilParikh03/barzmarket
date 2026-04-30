@@ -59,14 +59,13 @@ pub fn claim_refund(ctx: Context<ClaimRefund>, market_id: u64) -> Result<()> {
     let position = &ctx.accounts.user_position;
     require!(!position.claimed, BarzError::AlreadyClaimed);
 
-    // Refund = user's cost_basis (what they put in)
-    // Cap at distributable (vault balance minus reserved fees) to handle any rounding
+    // Refund = user's cost_basis net of pool fee, independent of vault state and claim order.
     let pool = &ctx.accounts.pool;
-    let reserved_fees = pool.total_fees_treasury
-        .checked_add(pool.total_fees_resolution)
-        .ok_or(BarzError::Overflow)?;
-    let distributable = ctx.accounts.vault.amount.saturating_sub(reserved_fees);
-    let refund_amount = position.cost_basis.min(distributable);
+    let fee_bps = pool.fee_bps as u128;
+    let refund_amount: u64 = (position.cost_basis as u128)
+        .checked_mul(10_000u128 - fee_bps).ok_or(BarzError::Overflow)?
+        .checked_div(10_000u128).ok_or(BarzError::Overflow)?
+        .try_into().map_err(|_| BarzError::Overflow)?;
 
     if refund_amount > 0 {
         let market_id_bytes = market_id.to_le_bytes();

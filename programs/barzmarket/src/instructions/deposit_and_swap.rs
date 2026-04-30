@@ -175,7 +175,7 @@ pub fn deposit_and_swap(
 
     // Split fees: 75% to treasury (1.5% of total), 25% to resolution fund (0.5% of total)
     let treasury_fee = (fee_amount as u128 * 150 / 200) as u64; // 75% of fee = 1.5%
-    let resolution_fee = fee_amount.saturating_sub(treasury_fee);  // 25% of fee = 0.5%
+    let resolution_fee = fee_amount.checked_sub(treasury_fee).ok_or(BarzError::Overflow)?;  // 25% of fee = 0.5%
     pool.total_fees_collected = pool.total_fees_collected.saturating_add(fee_amount);
     pool.total_fees_treasury = pool.total_fees_treasury.saturating_add(treasury_fee);
     pool.total_fees_resolution = pool.total_fees_resolution.saturating_add(resolution_fee);

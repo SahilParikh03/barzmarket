@@ -14,6 +14,79 @@ export type Barzmarket = {
   },
   "instructions": [
     {
+      "name": "adminVoidMarket",
+      "discriminator": [
+        218,
+        241,
+        38,
+        2,
+        162,
+        12,
+        67,
+        57
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "globalState"
+          ]
+        },
+        {
+          "name": "globalState",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "marketId"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "marketId",
+          "type": "u64"
+        },
+        {
+          "name": "reason",
+          "type": "string"
+        }
+      ]
+    },
+    {
       "name": "claimPayout",
       "discriminator": [
         127,
@@ -237,6 +310,26 @@ export type Barzmarket = {
                   107,
                   101,
                   116
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "marketId"
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
                 ]
               },
               {
@@ -967,6 +1060,13 @@ export type Barzmarket = {
               }
             ]
           }
+        },
+        {
+          "name": "winningMint",
+          "docs": [
+            "The winning outcome token mint. Verified at runtime against",
+            "market.outcome_mints[winning_outcome] in the handler."
+          ]
         }
       ],
       "args": [
@@ -1270,6 +1370,160 @@ export type Barzmarket = {
           "type": "u64"
         }
       ]
+    },
+    {
+      "name": "withdrawFees",
+      "discriminator": [
+        198,
+        212,
+        171,
+        109,
+        144,
+        215,
+        174,
+        89
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "globalState"
+          ]
+        },
+        {
+          "name": "globalState",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "marketId"
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "marketId"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vaultAuthority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "marketId"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "marketId"
+              }
+            ]
+          }
+        },
+        {
+          "name": "treasuryUsdc",
+          "docs": [
+            "Destination USDC token account. Must be owned by the configured",
+            "platform_treasury and use the same mint as the vault."
+          ],
+          "writable": true
+        },
+        {
+          "name": "tokenProgram",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "marketId",
+          "type": "u64"
+        }
+      ]
     }
   ],
   "accounts": [
@@ -1345,7 +1599,7 @@ export type Barzmarket = {
     {
       "code": 6003,
       "name": "betCapExceeded",
-      "msg": "Bet amount exceeds $25 cap"
+      "msg": "Bet amount exceeds $100 cap"
     },
     {
       "code": 6004,
@@ -1416,6 +1670,41 @@ export type Barzmarket = {
       "code": 6017,
       "name": "slippageExceeded",
       "msg": "Slippage tolerance exceeded"
+    },
+    {
+      "code": 6018,
+      "name": "marketNotVoidable",
+      "msg": "Market must be Active or Halted to void"
+    },
+    {
+      "code": 6019,
+      "name": "voidReasonTooLong",
+      "msg": "Void reason exceeds 200 characters"
+    },
+    {
+      "code": 6020,
+      "name": "nothingToWithdraw",
+      "msg": "No fees available to withdraw"
+    },
+    {
+      "code": 6021,
+      "name": "insufficientVault",
+      "msg": "Vault balance insufficient to cover payout"
+    },
+    {
+      "code": 6022,
+      "name": "noWinningShares",
+      "msg": "Winning outcome has zero shares minted"
+    },
+    {
+      "code": 6023,
+      "name": "invalidPubkey",
+      "msg": "Pubkey cannot be the default (zero) address"
+    },
+    {
+      "code": 6024,
+      "name": "stringTooLong",
+      "msg": "String exceeds maximum allowed length"
     }
   ],
   "types": [

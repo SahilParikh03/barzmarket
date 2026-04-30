@@ -339,6 +339,8 @@ async function main() {
   console.log('Resolving market with OUTCOME A (index 0) as winner...');
   const mockCid = 'QmTwoUserTest' + Date.now();
 
+  const winningMint = market.outcomeMints[0];
+
   const resolveTx = await (oracleProgram.methods as any)
     .resolveMarket(
       new BN(MARKET_ID),
@@ -356,6 +358,7 @@ async function main() {
       oracle: oracleKeypair.publicKey,
       globalState: globalStatePda,
       market: pdas.marketPda,
+      winningMint,
     })
     .signers([oracleKeypair])
     .rpc();

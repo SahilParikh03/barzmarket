@@ -95,6 +95,9 @@ export async function buildResolveTransaction(params: ResolveTransactionParams):
     const provider = new AnchorProvider(connection, wallet, { commitment: 'confirmed' });
     const program = new Program(idl, provider);
 
+    const market: any = await (program.account as any).market.fetch(marketPda);
+    const winningMint = market.outcomeMints[winningOutcome];
+
     const tx = await (program.methods as any)
       .resolveMarket(
         { toNumber: () => marketId } as any,
@@ -112,6 +115,7 @@ export async function buildResolveTransaction(params: ResolveTransactionParams):
         oracle: oracleKeypair.publicKey,
         globalState: globalStatePda,
         market: marketPda,
+        winningMint,
       })
       .transaction();
 
